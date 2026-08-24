@@ -1,31 +1,66 @@
 import Image from 'next/image';
+import { WavingFlag } from '@/components/waving-flag';
+import { GoldFlourish } from '@/components/brand-mark';
 
 export default function About() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-primary text-on-primary py-20 overflow-hidden">
-        <div className="absolute inset-0 patriotic-pattern opacity-30"></div>
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #00081e, rgba(0,8,30,0.9))' }}></div>
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 md:px-16">
-          <div className="text-heritage-gold font-bold text-xs uppercase tracking-widest flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-sm icon-fill-1">star</span>
-            Meet the Candidate
+      {/* Hero with Skyline and Waving Texas Flag */}
+      <section className="relative min-h-[360px] sm:min-h-[420px] md:min-h-[480px] bg-primary text-on-primary flex items-center overflow-hidden py-12 sm:py-16 md:py-24">
+        {/* San Antonio Skyline Background */}
+        <img
+          src="/photos/skyline.jpg"
+          alt="San Antonio skyline at dusk"
+          className="absolute inset-0 size-full object-cover object-[75%_center] sm:object-[center_35%]"
+        />
+        {/* Gradient overlays for high skyline visibility on the right and strong text contrast on the left */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/30 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-primary/20" />
+
+        <div className="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 md:px-16">
+          <div className="relative max-w-2xl py-2 sm:py-4">
+            {/* Animated Texas Flag positioned behind the text */}
+            <div
+              className="pointer-events-none absolute -left-2 sm:-left-6 top-1/2 -translate-y-1/2 w-[220px] sm:w-[360px] md:w-[480px] max-w-[75vw] opacity-20 sm:opacity-25 md:opacity-30 z-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="flag-cloth origin-left">
+                <WavingFlag waving={true} />
+              </div>
+            </div>
+
+            {/* Text Content in front of the flag */}
+            <div className="relative z-10">
+              <div className="text-heritage-gold font-bold text-xs uppercase tracking-widest flex items-center gap-2 mb-3 sm:mb-4">
+                <span className="material-symbols-outlined text-sm icon-fill-1">star</span>
+                Meet the Candidate
+              </div>
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-md" style={{ fontFamily: '"Libre Caslon Text", serif' }}>
+                A Lifelong Texan,<br />Dedicated to Justice.
+              </h1>
+              <div className="flex items-center gap-1 text-heritage-gold mb-4 sm:mb-6">
+                <GoldFlourish className="h-3.5 w-16 sm:h-4 sm:w-24" />
+                <GoldFlourish flip className="h-3.5 w-16 sm:h-4 sm:w-24" />
+              </div>
+              <p className="text-inverse-on-surface opacity-95 text-sm sm:text-base md:text-lg max-w-xl leading-relaxed drop-shadow-sm">
+                With over 25 years of trial experience as prosecutor, private practitioner, and public defender, Deborah Dietzmann brings the balanced perspective and decisive leadership needed for County Court 12.
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: '"Libre Caslon Text", serif' }}>
-            A Lifelong Texan,<br />Dedicated to Justice.
-          </h1>
-          <div className="w-16 h-1 bg-heritage-gold"></div>
         </div>
+
+        <p className="absolute bottom-2 right-4 sm:bottom-3 sm:right-6 z-10 text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-heritage-gold/90 bg-primary/60 px-2.5 py-1 rounded backdrop-blur-sm border border-heritage-gold/20">
+          San Antonio, Texas
+        </p>
       </section>
 
       {/* Bio Section */}
-      <section className="py-20 px-5 md:px-16 bg-white">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+      <section className="py-16 md:py-20 px-4 sm:px-6 md:px-16 bg-white overflow-hidden">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start">
           
           {/* Photo */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary translate-x-4 translate-y-4 rounded"></div>
+          <div className="relative pr-3 pb-3 sm:pr-4 sm:pb-4 max-w-md mx-auto md:max-w-none w-full">
+            <div className="absolute inset-0 bg-primary translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded"></div>
             <Image
               src="/headshot-2.jpeg"
               alt="Deborah Dietzmann"

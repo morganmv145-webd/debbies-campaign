@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase';
+import { GavelMark, GoldFlourish, SectionKicker } from '@/components/brand-mark';
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -39,6 +40,10 @@ export default async function Home() {
                 <span className="text-heritage-gold">Deborah</span> <br/>
                 Dietzmann
               </h1>
+              <div className="flex items-center justify-center md:justify-start gap-1 text-heritage-gold pt-2 pb-1">
+                <GoldFlourish className="h-4 w-20 sm:w-28" />
+                <GoldFlourish flip className="h-4 w-20 sm:w-28" />
+              </div>
               <p className="font-body-lg text-lg md:text-xl text-inverse-on-surface opacity-90 max-w-xl mx-auto md:mx-0">
                 Over 25 years of criminal trial experience, dedicated to keeping Bexar County safe while preserving the rights of its citizens.
               </p>
@@ -121,39 +126,40 @@ export default async function Home() {
       </section>
 
       {/* Experience Section (Bento Grid) */}
-      <section className="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-lowest">
-        <div className="text-center mb-10">
-          <h2 className="font-extrabold text-4xl md:text-5xl lg:text-6xl text-primary mb-4 tracking-tight">Unmatched Legal Experience</h2>
-          <div className="w-24 h-1 bg-heritage-gold mx-auto"></div>
+      <section className="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-bg">
+        <div className="text-center mb-10 flex flex-col items-center">
+          <SectionKicker>The qualifications</SectionKicker>
+          <h2 className="display text-4xl md:text-5xl lg:text-6xl text-fg mb-4 mt-2 tracking-tight">Unmatched Legal Experience</h2>
+          <div className="w-24 h-1 gold-rule mx-auto mt-2"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 bg-primary text-on-primary rounded-xl p-8 relative overflow-hidden flex flex-col justify-end shadow-md border border-legal-gray group hover:shadow-lg transition-shadow min-h-[220px]">
+          <div className="md:col-span-2 bg-fg text-bg rounded-xl p-8 relative overflow-hidden flex flex-col justify-end shadow-md border border-gold/20 group hover:shadow-lg transition-shadow min-h-[220px]">
             <div className="absolute right-[-20px] top-1/2 -translate-y-1/2 opacity-10 group-hover:opacity-20 transition-all duration-300 transform group-hover:scale-105 group-hover:-rotate-12 pointer-events-none">
-              <span className="material-symbols-outlined text-[180px] icon-fill-1">gavel</span>
+              <GavelMark className="w-48 h-48 text-bg" />
             </div>
             <div className="relative z-10 mt-auto">
-              <h3 className="font-headline-display text-4xl md:text-5xl text-heritage-gold mb-2">25+ Years</h3>
-              <p className="font-body-lg text-body-lg text-inverse-on-surface">Of dedicated criminal trial experience serving the community.</p>
+              <h3 className="display text-4xl md:text-5xl text-gold mb-2">25+ Years</h3>
+              <p className="text-lg text-bg/90">Of dedicated criminal trial experience serving the community.</p>
             </div>
           </div>
           
-          <div className="bg-surface text-on-surface rounded-xl p-8 flex flex-col justify-center shadow-md border border-legal-gray min-h-[220px]">
-            <span className="material-symbols-outlined text-4xl text-secondary mb-3">balance</span>
-            <h3 className="font-headline-display text-3xl md:text-4xl text-primary font-bold mb-2">1,000s</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant">Cases litigated as both Prosecutor and Defense Attorney.</p>
+          <div className="bg-surface text-fg rounded-xl p-8 flex flex-col justify-center shadow-md border border-gold/30 min-h-[220px]">
+            <span className="material-symbols-outlined text-4xl text-gold mb-3">balance</span>
+            <h3 className="display text-3xl md:text-4xl text-fg font-bold mb-2">1,000s</h3>
+            <p className="text-base text-muted">Cases litigated as both Prosecutor and Defense Attorney.</p>
           </div>
           
-          <div className="bg-surface text-on-surface rounded-xl p-8 shadow-md border border-legal-gray flex flex-col justify-end min-h-[220px]">
-            <span className="material-symbols-outlined text-5xl text-heritage-gold mb-4">home</span>
+          <div className="bg-surface text-fg rounded-xl p-8 shadow-md border border-gold/30 flex flex-col justify-end min-h-[220px]">
+            <span className="material-symbols-outlined text-5xl text-gold mb-4">home</span>
             <div>
-              <h3 className="font-headline-display text-3xl md:text-4xl text-primary font-bold mb-2">30+ Years</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">Proudly calling San Antonio home. A lifelong Texan.</p>
+              <h3 className="display text-3xl md:text-4xl text-fg font-bold mb-2">30+ Years</h3>
+              <p className="text-base text-muted">Proudly calling San Antonio home. A lifelong Texan.</p>
             </div>
           </div>
           
-          <div className="md:col-span-2 bg-surface text-on-surface rounded-xl p-8 shadow-md border border-legal-gray flex flex-col justify-center min-h-[220px]">
-            <h3 className="font-headline-display text-3xl md:text-4xl text-primary font-bold mb-3">Comprehensive Expertise</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant">
+          <div className="md:col-span-2 bg-surface text-fg rounded-xl p-8 shadow-md border border-gold/30 flex flex-col justify-center min-h-[220px]">
+            <h3 className="display text-3xl md:text-4xl text-fg font-bold mb-3">Comprehensive Expertise</h3>
+            <p className="text-base text-muted">
               Experienced in both felony and misdemeanor level cases encompassing violent and serious offenses ranging from Intoxication Manslaughter and White-Collar crimes to DWI, Drug Offenses, Burglaries, Theft, Assaults, and Immigration Matters.
             </p>
           </div>
