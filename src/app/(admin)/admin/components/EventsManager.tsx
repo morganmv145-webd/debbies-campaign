@@ -31,6 +31,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
     zipCode: '',
     date: '',
     time: '',
+    endTime: '',
     capacity: 0,
     category: '',
     rsvpType: 'internal',
@@ -112,12 +113,23 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
       finalImageUrl = publicUrlData.publicUrl;
     }
 
+    let finalEndTime: string | null = null;
+    if (formData.endTime) {
+      const startDt = new Date(`${formData.date}T${formData.time || '00:00'}`);
+      let endDt = new Date(`${formData.date}T${formData.endTime}`);
+      if (endDt <= startDt) {
+        endDt = new Date(endDt.getTime() + 24 * 60 * 60 * 1000);
+      }
+      finalEndTime = endDt.toISOString();
+    }
+
     if (editingEventId) {
       const { error } = await supabase.from('events').update({
         title: formData.title,
         description: formData.description,
         location: combinedLocation,
         date: new Date(`${formData.date}T${formData.time || '00:00'}`).toISOString(),
+        end_time: finalEndTime,
         capacity: formData.capacity,
         category: formData.category,
         rsvp_link: finalRsvpLink,
@@ -127,7 +139,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
       if (!error) {
         setIsModalOpen(false);
         setEditingEventId(null);
-        setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
+        setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', endTime: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
         refreshEvents();
       } else {
         alert("Error updating event");
@@ -139,6 +151,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
           description: formData.description,
           location: combinedLocation,
           date: new Date(`${formData.date}T${formData.time || '00:00'}`).toISOString(),
+          end_time: finalEndTime,
           capacity: formData.capacity,
           category: formData.category,
           rsvp_link: finalRsvpLink,
@@ -148,7 +161,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
 
       if (!error) {
         setIsModalOpen(false);
-        setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
+        setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', endTime: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
         refreshEvents();
       } else {
         console.error("Supabase Insert Error:", error);
@@ -275,7 +288,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
               {/* Date & Time Section */}
               <div className="flex flex-col gap-4">
                 <h3 className="hidden md:block font-headline-md text-primary text-lg border-b border-outline-variant/30 pb-2 mb-2">Date & Time</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <label className="block font-label-bold text-sm text-primary mb-2">Date <span className="text-error">*</span></label>
                     <div className="relative bg-white md:bg-transparent">
@@ -288,13 +301,24 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
                     </div>
                   </div>
                   <div>
-                    <label className="block font-label-bold text-sm text-primary mb-2">Time <span className="text-error">*</span></label>
+                    <label className="block font-label-bold text-sm text-primary mb-2">Start Time <span className="text-error">*</span></label>
                     <div className="relative bg-white md:bg-transparent">
                       <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-heritage-gold">schedule</span>
                       <input 
                         required type="time" 
                         className="w-full pl-10 pr-3 py-3 border border-outline-variant/60 rounded-lg focus:outline-none focus:border-primary font-body-md" 
                         value={formData.time} onChange={e => setFormData({...formData, time: e.target.value})} 
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block font-label-bold text-sm text-primary mb-2">End Time <span className="text-legal-gray text-xs font-normal">(Optional)</span></label>
+                    <div className="relative bg-white md:bg-transparent">
+                      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-heritage-gold">schedule</span>
+                      <input 
+                        type="time" 
+                        className="w-full pl-10 pr-3 py-3 border border-outline-variant/60 rounded-lg focus:outline-none focus:border-primary font-body-md" 
+                        value={formData.endTime} onChange={e => setFormData({...formData, endTime: e.target.value})} 
                       />
                     </div>
                   </div>
@@ -440,7 +464,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
             <button 
               onClick={() => {
                 setEditingEventId(null);
-                setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
+                setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', endTime: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
                 setIsModalOpen(true);
               }}
               className="hidden md:flex bg-[#8B0000] hover:bg-[#6b0000] text-white py-2 px-4 rounded-md items-center gap-1 font-label-bold transition-colors shadow-sm text-sm"
@@ -470,6 +494,13 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
                         const d = new Date(e.date);
                         const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString();
                         const [datePart, timePart] = localIso.split('T');
+                        
+                        let endTimePart = '';
+                        if (e.end_time) {
+                          const endD = new Date(e.end_time);
+                          const endLocalIso = new Date(endD.getTime() - endD.getTimezoneOffset() * 60000).toISOString();
+                          endTimePart = endLocalIso.split('T')[1].substring(0, 5);
+                        }
                         
                         // Parse location string roughly
                         const locParts = (e.location || '').split(',').map(s => s.trim());
@@ -516,6 +547,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
                           zipCode: zip,
                           date: datePart,
                           time: timePart.substring(0, 5),
+                          endTime: endTimePart,
                           capacity: e.capacity || 0,
                           category: e.category || '',
                           rsvpType: parsedRsvpType as any,
@@ -624,7 +656,7 @@ export default function EventsManager({ initialUpcoming, initialPast }: EventsMa
           <button 
             onClick={() => {
               setEditingEventId(null);
-              setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
+              setFormData({ title: '', description: '', location: '', venueName: '', streetAddress: '', city: 'San Antonio', state: 'Texas', zipCode: '', date: '', time: '', endTime: '', capacity: 0, category: '', rsvpType: 'internal', rsvpUrl: '', imageUrl: '', imageFile: null });
               setIsModalOpen(true);
             }}
             className="md:hidden fixed bottom-24 right-4 w-14 h-14 bg-primary text-neutral-white rounded-full flex items-center justify-center shadow-lg z-40 transition-transform active:scale-95"
