@@ -73,7 +73,15 @@ export default function Volunteer() {
               </div>
 
               <div className="flex items-center gap-4 bg-neutral-white border border-outline-variant p-5 rounded-xl">
-                <span className="material-symbols-outlined text-3xl text-primary icon-fill-1">how_to_vote</span>
+                <span className="material-symbols-outlined text-3xl text-heritage-gold icon-fill-1">how_to_vote</span>
+                <div>
+                  <div className="font-label-bold text-label-bold text-primary uppercase tracking-wider">Early Voting Period</div>
+                  <div className="font-body-md text-body-md text-legal-gray">October 19 – November 1, 2026</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 bg-neutral-white border border-outline-variant p-5 rounded-xl">
+                <span className="material-symbols-outlined text-3xl text-primary icon-fill-1">event_available</span>
                 <div>
                   <div className="font-label-bold text-label-bold text-primary uppercase tracking-wider">Election Day</div>
                   <div className="font-body-md text-body-md text-legal-gray">November 3, 2026 — Register by October 5th</div>

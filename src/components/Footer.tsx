@@ -73,6 +73,10 @@ export default function Footer() {
               Bexar County, Texas
             </div>
             <div className="flex items-center gap-2 text-inverse-on-surface opacity-70 text-sm">
+              <span className="material-symbols-outlined text-sm">event</span>
+              Early Voting: Oct 19 – Nov 1, 2026
+            </div>
+            <div className="flex items-center gap-2 text-inverse-on-surface opacity-70 text-sm">
               <span className="material-symbols-outlined text-sm">how_to_vote</span>
               Election Day: November 3, 2026
             </div>

@@ -74,13 +74,15 @@ export default async function Home() {
 
       {/* Voter Registration Urgency Banner */}
       <section className="bg-secondary text-on-secondary py-4 px-5 md:px-16">
-        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
           <div className="flex items-center gap-3">
             <span className="material-symbols-outlined text-2xl icon-fill-1 flex-shrink-0">campaign</span>
-            <p className="font-bold text-sm uppercase tracking-wider">
-              <span className="opacity-80">Election Day:</span> <strong>November 3, 2026</strong>
-              <span className="mx-3 opacity-40">|</span>
-              <span className="opacity-80">Voter Reg Deadline:</span> <strong>October 5, 2026</strong>
+            <p className="font-bold text-xs sm:text-sm uppercase tracking-wider">
+              <span className="opacity-80">Early Voting:</span> <strong>Oct 19 – Nov 1</strong>
+              <span className="mx-2 sm:mx-3 opacity-40">|</span>
+              <span className="opacity-80">Election Day:</span> <strong>Nov 3, 2026</strong>
+              <span className="mx-2 sm:mx-3 opacity-40">|</span>
+              <span className="opacity-80">Reg Deadline:</span> <strong>Oct 5</strong>
             </p>
           </div>
           <a
@@ -287,8 +289,16 @@ export default async function Home() {
                     <div className="text-legal-gray text-xs">Last day to register or update name/address</div>
                   </div>
                 </div>
+                <div className="flex items-center gap-4 bg-white border-l-4 border-secondary p-4 rounded-r-xl shadow-sm">
+                  <span className="material-symbols-outlined text-3xl text-secondary icon-fill-1 flex-shrink-0">how_to_vote</span>
+                  <div>
+                    <div className="font-bold text-primary text-sm uppercase tracking-wider">Early Voting Period</div>
+                    <div className="text-2xl font-bold text-secondary" style={{ fontFamily: '"Libre Caslon Text", serif' }}>October 19 – November 1, 2026</div>
+                    <div className="text-legal-gray text-xs">Vote early at any designated Bexar County polling location</div>
+                  </div>
+                </div>
                 <div className="flex items-center gap-4 bg-white border-l-4 border-primary p-4 rounded-r-xl shadow-sm">
-                  <span className="material-symbols-outlined text-3xl text-primary icon-fill-1 flex-shrink-0">how_to_vote</span>
+                  <span className="material-symbols-outlined text-3xl text-primary icon-fill-1 flex-shrink-0">event_available</span>
                   <div>
                     <div className="font-bold text-primary text-sm uppercase tracking-wider">Election Day</div>
                     <div className="text-2xl font-bold text-primary" style={{ fontFamily: '"Libre Caslon Text", serif' }}>November 3, 2026</div>

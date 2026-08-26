@@ -99,10 +99,10 @@ export default function Issues() {
           <div className="bg-on-primary/5 border border-heritage-gold rounded-2xl p-10 flex flex-col items-center gap-6">
             <span className="material-symbols-outlined text-5xl text-heritage-gold icon-fill-1">how_to_vote</span>
             <h2 className="text-2xl md:text-3xl font-bold text-on-primary" style={{ fontFamily: '"Libre Caslon Text", serif' }}>
-              Election Day: <span className="text-heritage-gold">November 3, 2026</span>
+              Early Voting: <span className="text-heritage-gold">Oct 19 – Nov 1</span> · Election Day: <span className="text-heritage-gold">Nov 3, 2026</span>
             </h2>
             <p className="text-base text-inverse-on-surface opacity-90 max-w-2xl">
-              <strong className="text-heritage-gold">October 5th</strong> is the last day to register to vote for the November 3rd election. If you've changed your name or address, update your voter registration by October 5th.
+              <strong className="text-heritage-gold">October 5th</strong> is the voter registration deadline. Early voting runs from <strong className="text-heritage-gold">October 19th to November 1st</strong>, followed by Election Day on <strong className="text-heritage-gold">November 3rd</strong>. If you've moved or changed your name, make sure to update your registration before October 5th!
             </p>
             <a
               href="https://www.bexar.org/elections"
