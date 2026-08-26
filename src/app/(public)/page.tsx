@@ -289,14 +289,22 @@ export default async function Home() {
                     <div className="text-legal-gray text-xs">Last day to register or update name/address</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 bg-white border-l-4 border-secondary p-4 rounded-r-xl shadow-sm">
-                  <span className="material-symbols-outlined text-3xl text-secondary icon-fill-1 flex-shrink-0">how_to_vote</span>
-                  <div>
-                    <div className="font-bold text-primary text-sm uppercase tracking-wider">Early Voting Period</div>
-                    <div className="text-2xl font-bold text-secondary" style={{ fontFamily: '"Libre Caslon Text", serif' }}>October 19 – November 1, 2026</div>
-                    <div className="text-legal-gray text-xs">Vote early at any designated Bexar County polling location</div>
+                <a 
+                  href="https://www.bexar.org/2237/Early-Vote-Information?hl=en-US" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center justify-between gap-4 bg-white border-l-4 border-secondary p-4 rounded-r-xl shadow-sm hover:shadow-md transition-shadow group"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="material-symbols-outlined text-3xl text-secondary icon-fill-1 flex-shrink-0">how_to_vote</span>
+                    <div>
+                      <div className="font-bold text-primary text-sm uppercase tracking-wider">Early Voting Period</div>
+                      <div className="text-2xl font-bold text-secondary" style={{ fontFamily: '"Libre Caslon Text", serif' }}>October 19 – November 1, 2026</div>
+                      <div className="text-legal-gray text-xs">Vote early at any designated Bexar County polling location (Click for details)</div>
+                    </div>
                   </div>
-                </div>
+                  <span className="material-symbols-outlined text-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">open_in_new</span>
+                </a>
                 <div className="flex items-center gap-4 bg-white border-l-4 border-primary p-4 rounded-r-xl shadow-sm">
                   <span className="material-symbols-outlined text-3xl text-primary icon-fill-1 flex-shrink-0">event_available</span>
                   <div>
@@ -327,15 +335,26 @@ export default async function Home() {
                   Confirm your registration status before the October 5th deadline.
                 </p>
               </div>
-              <a
-                href="https://www.bexar.org/elections"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-heritage-gold hover:opacity-90 text-primary font-bold text-sm px-6 py-4 rounded shadow-md transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider"
-              >
-                <span className="material-symbols-outlined text-sm">open_in_new</span>
-                Check Registration at Bexar.org
-              </a>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="https://www.bexar.org/elections"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-heritage-gold hover:opacity-90 text-primary font-bold text-sm px-6 py-4 rounded shadow-md transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-center"
+                >
+                  <span className="material-symbols-outlined text-sm">open_in_new</span>
+                  Check Registration at Bexar.org
+                </a>
+                <a
+                  href="https://www.bexar.org/2237/Early-Vote-Information?hl=en-US"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-bold text-xs px-6 py-3 rounded border border-on-primary/20 transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-center"
+                >
+                  <span className="material-symbols-outlined text-xs text-heritage-gold">location_on</span>
+                  Early Voting Locations &amp; Hours
+                </a>
+              </div>
               <div className="border-t border-on-primary/10 pt-5 flex flex-col gap-3">
                 <p className="text-inverse-on-surface opacity-70 text-xs text-center uppercase tracking-wider">Also support the campaign</p>
                 <div className="flex flex-col sm:flex-row gap-3">

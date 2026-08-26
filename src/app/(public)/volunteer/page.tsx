@@ -72,13 +72,25 @@ export default function Volunteer() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 bg-neutral-white border border-outline-variant p-5 rounded-xl">
-                <span className="material-symbols-outlined text-3xl text-heritage-gold icon-fill-1">how_to_vote</span>
-                <div>
-                  <div className="font-label-bold text-label-bold text-primary uppercase tracking-wider">Early Voting Period</div>
-                  <div className="font-body-md text-body-md text-legal-gray">October 19 – November 1, 2026</div>
+              <a
+                href="https://www.bexar.org/2237/Early-Vote-Information?hl=en-US"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-4 bg-neutral-white border border-outline-variant p-5 rounded-xl hover:border-secondary hover:shadow-md transition-all group"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="material-symbols-outlined text-3xl text-heritage-gold icon-fill-1">how_to_vote</span>
+                  <div>
+                    <div className="font-label-bold text-label-bold text-primary uppercase tracking-wider">Early Voting Period</div>
+                    <div className="font-body-md text-body-md text-legal-gray">October 19 – November 1, 2026</div>
+                    <div className="text-secondary font-bold text-xs mt-1 flex items-center gap-1">
+                      <span>View Locations &amp; Hours</span>
+                      <span className="material-symbols-outlined text-xs">arrow_forward</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
+                <span className="material-symbols-outlined text-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">open_in_new</span>
+              </a>
 
               <div className="flex items-center gap-4 bg-neutral-white border border-outline-variant p-5 rounded-xl">
                 <span className="material-symbols-outlined text-3xl text-primary icon-fill-1">event_available</span>

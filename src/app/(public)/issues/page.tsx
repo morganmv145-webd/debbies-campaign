@@ -104,15 +104,26 @@ export default function Issues() {
             <p className="text-base text-inverse-on-surface opacity-90 max-w-2xl">
               <strong className="text-heritage-gold">October 5th</strong> is the voter registration deadline. Early voting runs from <strong className="text-heritage-gold">October 19th to November 1st</strong>, followed by Election Day on <strong className="text-heritage-gold">November 3rd</strong>. If you've moved or changed your name, make sure to update your registration before October 5th!
             </p>
-            <a
-              href="https://www.bexar.org/elections"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-bold text-xs px-8 py-4 rounded shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 uppercase tracking-wider"
-            >
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
-              Check / Register at Bexar.org/Elections
-            </a>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center w-full max-w-lg">
+              <a
+                href="https://www.bexar.org/elections"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-bold text-xs px-6 py-4 rounded shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-center"
+              >
+                <span className="material-symbols-outlined text-sm">open_in_new</span>
+                Check / Register to Vote
+              </a>
+              <a
+                href="https://www.bexar.org/2237/Early-Vote-Information?hl=en-US"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-on-primary/10 hover:bg-on-primary/20 text-on-primary border border-heritage-gold font-bold text-xs px-6 py-4 rounded transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-center"
+              >
+                <span className="material-symbols-outlined text-sm text-heritage-gold">location_on</span>
+                Early Voting Locations
+              </a>
+            </div>
             <p className="text-xs text-inverse-on-surface opacity-60">
               Questions? Call Bexar County Elections: 210-335-VOTE (8683)
             </p>

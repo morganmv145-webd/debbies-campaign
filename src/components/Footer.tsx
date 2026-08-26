@@ -80,15 +80,26 @@ export default function Footer() {
               <span className="material-symbols-outlined text-sm">how_to_vote</span>
               Election Day: November 3, 2026
             </div>
-            <a
-              href="https://www.bexar.org/elections"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-heritage-gold hover:underline text-xs font-bold uppercase tracking-wider mt-1"
-            >
-              <span className="material-symbols-outlined text-xs">open_in_new</span>
-              Check Voter Registration
-            </a>
+            <div className="flex flex-col gap-1.5 mt-1">
+              <a
+                href="https://www.bexar.org/elections"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-heritage-gold hover:underline text-xs font-bold uppercase tracking-wider"
+              >
+                <span className="material-symbols-outlined text-xs">open_in_new</span>
+                Check Voter Registration
+              </a>
+              <a
+                href="https://www.bexar.org/2237/Early-Vote-Information?hl=en-US"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-heritage-gold hover:underline text-xs font-bold uppercase tracking-wider"
+              >
+                <span className="material-symbols-outlined text-xs">location_on</span>
+                Early Voting Locations
+              </a>
+            </div>
           </div>
         </div>
 
